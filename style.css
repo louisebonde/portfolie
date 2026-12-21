@@ -1,0 +1,343 @@
+/*************** ROOT *********************/
+:root {
+  /* colors */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-project: #43302e;
+  --color-project-hover: #585a55;
+
+  /* gradient */
+  --gradient-start: #7c827a;
+  --gradient-end: #5a5f58;
+  --position: 50%;
+
+  /* fonts */
+  --font-heading: "Forum", serif;
+  --font-body: "Work Sans", sans-serif;
+
+  /* spacing */
+  --space-xs: 10px;
+  --space-s: 20px;
+  --space-m: 2rem;
+
+  /* animation */
+  --typing-speed: 3.5s;
+}
+
+/*************** RESET *********************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  scroll-snap-type: y mandatory;
+  font-family: var(--font-body);
+}
+
+/*************** TYPOGRAFI *********************/
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  padding: var(--space-xs);
+  color: var(--color-white);
+  white-space: nowrap;
+  margin: 0 auto;
+  overflow: hidden;
+  animation: typing var(--typing-speed) steps(50, end);
+}
+
+h2 {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 350;
+  padding: var(--space-xs);
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0 0 var(--space-xs) var(--space-xs);
+}
+
+h4 {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+}
+
+p {
+  font-size: 15px;
+  font-weight: 300;
+  margin: 0 0 var(--space-xs) var(--space-xs);
+}
+
+/*************** ANIMATION *********************/
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/*************** SCROLL SNAP *********************/
+
+.scrollsnapwrap {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  height: 100vh;
+}
+
+.panel {
+  min-height: 100dvh;
+  scroll-snap-align: start;
+
+  &:first-child {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("img/baggrund.webp");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  &:nth-child(3) {
+    color: var(--color-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(to bottom, var(--gradient-start) 0%, var(--gradient-end) var(--position));
+
+    transition: background 0.9s ease;
+  }
+
+  &:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/*************** FORSIDE *********************/
+
+.forside {
+  display: flex;
+  flex-direction: column;
+}
+
+.navn {
+  font-size: 32px;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-white);
+}
+
+/*************** OM MIG *********************/
+
+.om_mig {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-s);
+
+  p {
+    margin-bottom: var(--space-m);
+    margin-top: 0.75rem;
+    margin-right: 1rem;
+  }
+}
+
+.texthamonica {
+  width: 100%;
+  max-width: 600px;
+  padding: var(--space-s);
+}
+
+.portrait {
+  width: 700px;
+}
+
+/*************** ACCORDION *********************/
+
+.list {
+  border-bottom: 2px solid var(--color-white);
+  transition: transform 0.3s ease;
+}
+
+.list:first-child {
+  border-top: 2px solid var(--color-white);
+}
+
+.list:hover {
+  transform: translateY(-5px);
+}
+
+/* reset summary helt */
+.list_title {
+  cursor: pointer;
+  list-style: none;
+  display: block;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::marker {
+  display: none;
+}
+
+.list_title h2 {
+  padding: 15px 0;
+  margin: 0;
+}
+
+/* accordion content */
+.list_content {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+
+.list[open] .list_content {
+  height: auto;
+}
+/*************** PROJEKTER *********************/
+
+.panel.projekter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.mineProjekter {
+  padding-top: 8rem;
+  padding-left: 18px;
+  font-weight: 300;
+}
+
+.projekter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  margin: 20px;
+}
+
+.projekt {
+  background-color: var(--color-project);
+  height: 100px;
+
+  &:hover {
+    background-color: var(--color-project-hover);
+  }
+
+  img {
+    max-width: 30%;
+  }
+}
+
+.projekt-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+/*************** DESKTOP *********************/
+
+@media (min-width: 750px) {
+  h1 {
+    font-size: 16rem;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+  h3 {
+    font-size: 2rem;
+    font-weight: 300;
+  }
+  p {
+    font-size: 20px;
+  }
+  h4 {
+    font-size: 6rem;
+  }
+
+  .navn {
+    font-size: 40px;
+    justify-content: center;
+    margin-left: 11px;
+  }
+
+  .grid_1-1 {
+    grid-template-columns: 1fr 1fr;
+
+    .tekst {
+      grid-column: 2 / 3;
+      margin-right: 1rem;
+    }
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+    max-width: 700px;
+  }
+
+  .portrait {
+    width: auto;
+  }
+
+  .texthamonica {
+    max-width: 1200px;
+  }
+
+  .grid_1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .projekter-grid {
+    grid-template-columns: repeat(3, 300px);
+    gap: 20px;
+  }
+
+  .projekt {
+    height: 350px;
+    width: 300px;
+
+    img {
+      max-width: 50%;
+    }
+  }
+
+  .mineProjekter {
+    padding-top: 17rem;
+  }
+}
