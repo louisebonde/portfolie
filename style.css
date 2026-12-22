@@ -104,7 +104,7 @@ p {
   scroll-snap-align: start;
 
   &:first-child {
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("img/baggrund.webp");
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("IMG/baggrund.webp");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -247,11 +247,11 @@ summary::marker {
 }
 
 .projekt {
-  background-color: var(--color-project);
+  background-color: #c7d8c9;
   height: 100px;
 
   &:hover {
-    background-color: var(--color-project-hover);
+    background-color: #a8b8aa;
   }
 
   img {
